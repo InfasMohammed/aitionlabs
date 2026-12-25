@@ -14,7 +14,7 @@ export const site = {
     display: "+971 52 507 9960",
     href: "https://wa.me/971525079960?text=Hi%20AiTion%20Labs%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services.",
   },
-  location: "Serving businesses worldwide", // TODO: add city/country if wanted
+  location: "Dubai, UAE",
   year: 2026,
   socials: [
     { label: "LinkedIn", icon: "linkedin", handle: "AiTion Labs", href: "https://www.linkedin.com/company/inftest/" },
@@ -260,7 +260,6 @@ export type IndustryIcon = (typeof industries)[number]["icon"];
 /** Our products. */
 export const tranz = {
   name: "tranZ",
-  formerly: "Limo AI",
   tagline: "Operations, elevated.",
   summary:
     "tranZ is an operations platform for limousine, chauffeur and transport companies — bookings, dispatch, fleet, drivers and partners in one place, with a mobile app for drivers.",
@@ -321,5 +320,3 @@ export const interests = [
   "tranZ demo",
   "Something else",
 ] as const;
-
-export const budgets = ["< $10k", "$10k – $25k", "$25k – $50k", "$50k – $100k", "$100k+"] as const;

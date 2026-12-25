@@ -35,7 +35,6 @@ export default function TranzPage() {
                 See features
               </ButtonLink>
             </div>
-            <p className="mt-6 text-sm text-slate-soft">Formerly known as {tranz.formerly}.</p>
           </div>
           <TranzMock />
         </Container>

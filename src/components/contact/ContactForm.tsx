@@ -4,12 +4,12 @@ import { useState, type FormEvent } from "react";
 import clsx from "clsx";
 import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { budgets, interests, site } from "@/content/site";
+import { interests, site } from "@/content/site";
 
-type Fields = { name: string; email: string; company: string; interest: string; budget: string; message: string };
+type Fields = { name: string; email: string; company: string; interest: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
 
-const empty: Fields = { name: "", email: "", company: "", interest: "", budget: "", message: "" };
+const empty: Fields = { name: "", email: "", company: "", interest: "", message: "" };
 
 function validate(f: Fields): Errors {
   const e: Errors = {};
@@ -49,7 +49,6 @@ export function ContactForm() {
       `Email: ${fields.email}`,
       `Company: ${fields.company || "—"}`,
       `Interested in: ${fields.interest || "—"}`,
-      `Budget: ${fields.budget || "—"}`,
       "",
       fields.message,
     ].join("\n");
@@ -101,16 +100,6 @@ export function ContactForm() {
             {interests.map((i) => (
               <option key={i} value={i}>
                 {i}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field label="Budget" id="budget" className="sm:col-span-2">
-          <select id="field-budget" value={fields.budget} onChange={set("budget")} {...inputProps()}>
-            <option value="">Select a range</option>
-            {budgets.map((b) => (
-              <option key={b} value={b}>
-                {b}
               </option>
             ))}
           </select>
