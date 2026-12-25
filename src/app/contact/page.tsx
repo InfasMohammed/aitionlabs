@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin } from "lucide-react";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { PageHero, Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { site } from "@/content/site";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 const details = [
+  { icon: WhatsAppIcon, label: "WhatsApp", value: site.whatsapp.display, href: site.whatsapp.href },
   { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
   { icon: MapPin, label: "Location", value: site.location },
 ];

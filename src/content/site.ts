@@ -10,6 +10,10 @@ export const site = {
     "AiTion Labs (AI Innovation Labs) builds agentic AI software as a service, creates websites for new businesses, and audits, fixes and rebuilds websites for established ones.",
   url: "https://aitionlabs.com", // TODO: confirm production domain
   email: "info@aitionlabs.com",
+  whatsapp: {
+    display: "+971 52 507 9960",
+    href: "https://wa.me/971525079960?text=Hi%20AiTion%20Labs%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services.",
+  },
   location: "Serving businesses worldwide", // TODO: add city/country if wanted
   year: 2026,
   socials: [
