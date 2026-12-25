@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Quote } from "lucide-react";
-import { LogoMark } from "@/components/brand/LogoMark";
 import { Card, PageHero, Section, SectionHeading } from "@/components/ui/Section";
 import { CTA } from "@/components/sections/CTA";
 import { founder, mission, values } from "@/content/site";
@@ -26,8 +25,7 @@ export default function AboutPage() {
       />
 
       <Section tone="white">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
-          <div>
+        <div className="max-w-3xl">
             <SectionHeading eyebrow="Our mission" title="Practical AI for every business." />
             <p className="mt-6 border-l-2 border-brand-soft pl-5 text-xl font-medium text-mist">{mission}</p>
             <div className="mt-6 space-y-5 text-lg text-slate-soft">
@@ -35,24 +33,7 @@ export default function AboutPage() {
                 Most AI tools answer questions. Our agents get work done — completing tasks on their own while
                 keeping people in control of the decisions that matter.
               </p>
-              <p>
-                Our logo says the same thing: the &ldquo;Ai&rdquo; from our name, wired together like a neural
-                network. The dot of the i is the lit output node — the moment intelligence turns into a
-                result.
-              </p>
             </div>
-          </div>
-          <div className="grid grid-cols-2 gap-5">
-            <div className="col-span-2 grid aspect-[16/9] place-items-center rounded-[2rem] border border-edge/10 bg-paper">
-              <LogoMark variant="light" className="h-1/2 w-auto" title="AiTion Labs mark on light" />
-            </div>
-            <div className="surface-dark grid aspect-square place-items-center rounded-[2rem] border border-edge/10 bg-ink-800">
-              <LogoMark variant="dark" className="h-1/2 w-auto" title="AiTion Labs mark on dark" />
-            </div>
-            <div className="grid aspect-square place-items-center rounded-[2rem] bg-brand">
-              <LogoMark variant="blue" className="h-1/2 w-auto" title="AiTion Labs mark on blue" />
-            </div>
-          </div>
         </div>
       </Section>
 
