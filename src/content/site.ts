@@ -9,7 +9,7 @@ export const site = {
   description:
     "AiTion Labs (AI Innovation Labs) builds agentic AI software as a service, creates websites for new businesses, and audits, fixes and rebuilds websites for established ones.",
   url: "https://aitionlabs.com", // TODO: confirm production domain
-  email: "hello@aitionlabs.com", // TODO: confirm contact email
+  email: "info@aitionlabs.com",
   location: "Serving businesses worldwide", // TODO: add city/country if wanted
   year: 2026,
   socials: [
