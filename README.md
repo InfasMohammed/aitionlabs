@@ -37,4 +37,4 @@ The site is a static export (`output: "export"` in `next.config.ts`), so no serv
 
 ## Contact form
 
-UI-only: it validates input and opens the visitor's email app with the message pre-filled (`src/components/contact/ContactForm.tsx`). To receive submissions directly, add a form service or a Cloudflare Pages Function later.
+Validates input, then opens WhatsApp to `site.whatsapp.number` with the enquiry pre-filled (`src/components/contact/ContactForm.tsx`). The visitor taps send in WhatsApp; the site stores nothing.

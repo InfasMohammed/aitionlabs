@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import clsx from "clsx";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { interests, site } from "@/content/site";
 
 type Fields = { name: string; email: string; company: string; interest: string; message: string };
@@ -21,13 +22,13 @@ function validate(f: Fields): Errors {
 }
 
 /**
- * UI-only contact form. On submit it validates, then opens the visitor's email
- * client with a pre-filled message. Swap `handleSubmit` for an API call later.
+ * Contact form. On submit it validates, then opens WhatsApp with the enquiry
+ * pre-filled; the visitor taps send there. Nothing is stored or sent by the site.
  */
 export function ContactForm() {
   const [fields, setFields] = useState<Fields>(empty);
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState(false);
+  const [chatUrl, setChatUrl] = useState("");
 
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
     setFields((f) => ({ ...f, [k]: e.target.value }));
@@ -43,40 +44,53 @@ export function ContactForm() {
       document.getElementById(`field-${first}`)?.focus();
       return;
     }
-    const subject = `New project enquiry — ${fields.name}${fields.company ? ` (${fields.company})` : ""}`;
-    const body = [
-      `Name: ${fields.name}`,
-      `Email: ${fields.email}`,
-      `Company: ${fields.company || "—"}`,
-      `Interested in: ${fields.interest || "—"}`,
+    const text = [
+      "New enquiry from aitionlabs.com",
       "",
-      fields.message,
-    ].join("\n");
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+      `Name: ${fields.name.trim()}`,
+      `Email: ${fields.email.trim()}`,
+      fields.company.trim() && `Company: ${fields.company.trim()}`,
+      fields.interest && `Interested in: ${fields.interest}`,
+      "",
+      fields.message.trim(),
+    ]
+      .filter((line, i) => line || i === 1 || i === 6)
+      .join("\n");
+    const url = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
+    setChatUrl(url);
+    // Open in a new tab; if the browser blocks it, the next screen has a link.
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
-  if (sent) {
+  if (chatUrl) {
     return (
       <div role="status" className="flex flex-col items-center rounded-3xl border border-edge/10 bg-ink-800/70 p-10 text-center">
         <CheckCircle2 className="size-12 text-brand-soft" aria-hidden />
-        <h2 className="mt-5 text-2xl font-bold">Thanks, {fields.name.split(" ")[0]}!</h2>
+        <h2 className="mt-5 text-2xl font-bold">Almost done, {fields.name.trim().split(" ")[0]}!</h2>
         <p className="mt-3 max-w-sm text-slate-soft">
-          Your email app should have opened with your message ready to send. If it didn&apos;t, write to us at{" "}
+          Your message is ready in WhatsApp. Tap send there to reach us. You can also email{" "}
           <a className="text-brand-soft underline" href={`mailto:${site.email}`}>
             {site.email}
           </a>
           .
         </p>
+        <a
+          href={chatUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#128c7e] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f766b]"
+        >
+          <WhatsAppIcon className="size-5" /> Open WhatsApp
+        </a>
         <Button
           variant="secondary"
-          className="mt-8"
+          className="mt-4"
           onClick={() => {
             setFields(empty);
-            setSent(false);
+            setChatUrl("");
           }}
         >
-          Send another message
+          Write another message
         </Button>
       </div>
     );
@@ -109,7 +123,7 @@ export function ContactForm() {
         </Field>
       </div>
       <Button type="submit" className="mt-8 w-full sm:w-auto">
-        Send message <Send className="size-4" aria-hidden />
+        Send on WhatsApp <WhatsAppIcon className="size-5" />
       </Button>
     </form>
   );

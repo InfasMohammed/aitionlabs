@@ -12,6 +12,7 @@ export const site = {
   email: "info@aitionlabs.com",
   whatsapp: {
     display: "+971 52 507 9960",
+    number: "971525079960",
     href: "https://wa.me/971525079960?text=Hi%20AiTion%20Labs%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services.",
   },
   location: "Dubai, UAE",
