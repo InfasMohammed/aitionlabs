@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  /* AiTion Labs brand — Concept 4 · Wired AI */
+  --color-ink: #0b1120;
+  --color-ink-800: #111a2e;
+  --color-ink-700: #18233b;
+  --color-brand: #3d5afe;
+  --color-brand-600: #2f49e6;
+  --color-brand-soft: #7b8cff;
+  --color-mist: #f4f6fa;
+  --color-slate-ink: #475569;
+  --color-slate-soft: #a3aec5;
+  /* Theme-aware hairlines/tints: white on dark surfaces, navy on light ones */
+  --color-edge: #ffffff;
+  /* Fixed light backgrounds (never remapped) */
+  --color-paper: #f4f6fa;
+  --color-snow: #ffffff;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  --animate-pulse-node: pulse-node 3.2s ease-in-out infinite;
+  --animate-draw-wire: draw-wire 1.6s ease-out forwards;
+  --animate-float: float 8s ease-in-out infinite;
+
+  @keyframes pulse-node {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  @keyframes draw-wire {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink font-sans text-mist antialiased;
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-soft;
+  }
+}
+
+/*
+ * Light surfaces: remap the dark-theme tokens so every component reads correctly
+ * on white/paper backgrounds. `.surface-dark` restores the dark tokens inside.
+ */
+@layer base {
+  .surface-light {
+    --color-mist: #0b1120;
+    --color-slate-soft: #475569;
+    --color-ink-800: #ffffff;
+    --color-ink-700: #eef1f8;
+    --color-brand-soft: #3d5afe;
+    --color-edge: #0b1120;
+    color: var(--color-mist);
+  }
+  .surface-dark {
+    --color-mist: #f4f6fa;
+    --color-slate-soft: #a3aec5;
+    --color-ink-800: #111a2e;
+    --color-ink-700: #18233b;
+    --color-brand-soft: #7b8cff;
+    --color-edge: #ffffff;
+    color: var(--color-mist);
+  }
+}
+
+@layer components {
+  /* Subtle neural grid used behind hero and CTA blocks */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .surface-light .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(11 17 32 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 17 32 / 0.05) 1px, transparent 1px);
+  }
+  .surface-light .text-gradient {
+    @apply from-brand via-brand to-[#7b5cff];
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-soft via-[#a5b1ff] to-mist bg-clip-text text-transparent;
+  }
+  .wire-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    @apply animate-draw-wire;
+  }
+}
+
+/* Sections fade up as they scroll into view (browsers without scroll timelines just show them) */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
