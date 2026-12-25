@@ -20,7 +20,7 @@ export const site = {
 
 export const nav = [
   { label: "Services", href: "/services" },
-  { label: "tranZ AI", href: "/tranz-ai" },
+  { label: "tranZ", href: "/tranz-ai" },
   { label: "Use cases", href: "/use-cases" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -182,10 +182,10 @@ export const values = [
 ] as const;
 
 export const founder = {
-  name: "Mohamed Infas",
+  name: "Mohammed Infas",
   role: "Founder & CEO",
   image: "/team/founder-ceo.webp",
-  bio: "Mohamed Infas founded AiTion Labs to make agentic AI practical for every business — building AI agents that turn hours of manual work into results delivered automatically.",
+  bio: "Mohammed Infas founded AiTion Labs to make agentic AI practical for every business — building AI agents that turn hours of manual work into results delivered automatically.",
   quote: "Most AI tools answer questions. We build AI that gets work done — while keeping people in control.",
   socials: [
     { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/mohammed-infas/" },
@@ -207,14 +207,14 @@ export const industries = [
     label: "Transportation",
     tag: "Limousine · Chauffeur · Fleet",
     title: "Smarter operations from booking to drop-off.",
-    body: "Transport companies juggle bookings, drivers, vehicles, flights and partners all day. We build software and AI agents that keep every trip on track — including our own product, tranZ AI.",
+    body: "Transport companies juggle bookings, drivers, vehicles, flights and partners all day. We build software and AI agents that keep every trip on track — including our own product, tranZ.",
     points: [
       "Booking, dispatch and fleet management",
       "Flight tracking and live trip visibility",
       "Driver apps and partner outsourcing",
       "AI agents for scheduling and routine follow-ups",
     ],
-    link: { label: "Explore tranZ AI", href: "/tranz-ai" },
+    link: { label: "Explore tranZ", href: "/tranz-ai" },
     tasks: ["Flight EK202 delayed — pickup moved to 19:55", "Driver assigned · S-Class · DXB T3", "Service due: 2 vehicles this week"],
   },
   {
@@ -255,11 +255,11 @@ export type IndustryIcon = (typeof industries)[number]["icon"];
 
 /** Our products. */
 export const tranz = {
-  name: "tranZ AI",
+  name: "tranZ",
   formerly: "Limo AI",
   tagline: "Operations, elevated.",
   summary:
-    "tranZ AI is an operations platform for limousine, chauffeur and transport companies — bookings, dispatch, fleet, drivers and partners in one place, with a mobile app for drivers.",
+    "tranZ is an operations platform for limousine, chauffeur and transport companies — bookings, dispatch, fleet, drivers and partners in one place, with a mobile app for drivers.",
   audience: "Built for limousine, chauffeur and ground-transport operators.",
   features: [
     {
@@ -314,7 +314,7 @@ export const interests = [
   "Website audit & fix",
   "SaaS platform or web app",
   "AI integration",
-  "tranZ AI demo",
+  "tranZ demo",
   "Something else",
 ] as const;
 

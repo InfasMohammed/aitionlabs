@@ -13,7 +13,7 @@ npm run build      # static export → out/
 
 ## Editing content
 
-- **All copy** (services, tranZ AI product, use cases, founder, contact email, socials): `src/content/site.ts`
+- **All copy** (services, tranZ product, use cases, founder, contact email, socials): `src/content/site.ts`
 - **Images**: put files in `public/` and reference them by path (e.g. `/team/founder-ceo.webp`). There is no image-optimisation server, so compress images before adding them (WebP, ~800px for portraits).
 - **Logo**: `src/components/brand/LogoMark.tsx` (React) and `public/brand/*.svg` (files for other uses).
 - **Share image**: `src/app/opengraph-image.png` (1200×630). **Favicon**: `src/app/icon.svg`.

@@ -27,7 +27,7 @@ export function TranzSpotlight() {
           </ul>
           <div className="mt-9 flex flex-wrap gap-4">
             <ButtonLink href="/tranz-ai">
-              Explore tranZ AI <ArrowRight className="size-4" aria-hidden />
+              Explore tranZ <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
             <ButtonLink href="/contact" variant="secondary">
               Request a demo

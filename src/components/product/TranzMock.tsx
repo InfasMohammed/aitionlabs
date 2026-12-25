@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { Plane } from "lucide-react";
 import { TranzWordmark } from "./TranzWordmark";
 
-/** Illustrative dispatch-board mockup for tranZ AI (sample data, not live). */
+/** Illustrative dispatch-board mockup for tranZ (sample data, not live). */
 const rows = [
   { time: "08:15", passenger: "Arrival · DXB T3", flight: "Landed 07:58", driver: "Own fleet", status: "On trip", tone: "live" },
   { time: "09:30", passenger: "Hotel → Business Bay", flight: "", driver: "Own fleet", status: "Assigned", tone: "ok" },

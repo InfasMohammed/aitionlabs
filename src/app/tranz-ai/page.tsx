@@ -9,7 +9,7 @@ import { TranzFeatureIcon } from "@/components/product/TranzFeatureIcon";
 import { tranz } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "tranZ AI — Operations platform for transport companies",
+  title: "tranZ — Operations platform for transport companies",
   description: tranz.summary,
 };
 
